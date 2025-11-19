@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rani Collection - Indian Women's Wear</title>
+    <!-- Load Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family for professional look -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Dark background */
+            color: #c9d1d9; /* Light text */
+        }
+        .product-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+        .btn-primary {
+            transition: background-color 0.15s;
+        }
+        .btn-primary:hover {
+            background-color: #1e88e5;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#ffc107', /* Gold/Marigold Accent for an Indian touch */
+                        'secondary': '#161b22', /* Card/Container Background */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+
+    <!-- JSON Product Data (Updated for Indian Women's Wear) -->
+    <script>
+        // Use a global variable to store the mock product data
+        const PRODUCTS_DATA = [
+            {
+                id: 101,
+                name: "Banarasi Silk Saree",
+                category: "Saree",
+                price: 195.00,
+                description: "Luxurious silk with intricate zari work, perfect for weddings and festivities.",
+                image: "https://placehold.co/600x600/b71c1c/FFFFFF?text=Saree", // Red/Maroon placeholder
+                color: "Crimson Red",
+            },
+            {
+                id: 102,
+                name: "Anarkali Kurti Set",
+                category: "Kurti",
+                price: 79.99,
+                description: "Flowing rayon Anarkali with dupatta, featuring delicate mirror embroidery.",
+                image: "https://placehold.co/600x600/388e3c/FFFFFF?text=Kurti", // Green placeholder
+                color: "Forest Green",
+            },
+            {
+                id: 103,
+                name: "Heavy Embroidered Lehenga",
+                category: "Lehenga",
+                price: 320.50,
+                description: "Bridal style Lehenga choli with heavy sequins and bead detailing. Grand look.",
+                image: "https://placehold.co/600x600/4a148c/FFFFFF?text=Lehenga", // Deep Purple placeholder
+                color: "Royal Violet",
+            },
+            {
+                id: 104,
+                name: "Chikankari Cotton Kurta",
+                category: "Kurti",
+                price: 45.00,
+                description: "Lightweight cotton Kurta with classic hand-embroidered Chikankari work.",
+                image: "https://placehold.co/600x600/bdbdbd/000000?text=Chikankari", // Light Grey placeholder
+                color: "Off-White",
+            },
+            {
+                id: 105,
+                name: "Punjabi Patiala Suit",
+                category: "Suit",
+                price: 85.00,
+                description: "Vibrant color set with loose Patiala salwar and matching dupatta.",
+                image: "https://placehold.co/600x600/f57c00/FFFFFF?text=Patiala", // Orange placeholder
+                color: "Bright Orange",
+            },
+            {
+                id: 106,
+                name: "Contemporary Fusion Dress",
+                category: "Dress",
+                price: 55.99,
+                description: "Modern silhouette with traditional block prints, perfect for casual wear.",
+                image: "https://placehold.co/600x600/0277bd/FFFFFF?text=Fusion", // Blue placeholder
+                color: "Indigo",
+            },
+        ];
+    </script>
+
+    <!-- Header & Navigation -->
+    <header class="bg-secondary sticky top-0 z-10 shadow-lg border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo - Renamed for the theme -->
+            <a href="#" class="text-3xl font-bold tracking-tight text-primary hover:text-white transition duration-200">
+                RANI<span class="text-white">COLLECTION</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#" class="hover:text-primary transition duration-200">All Collections</a>
+                <a href="#" class="hover:text-primary transition duration-200">New Launches</a>
+                <a href="#" class="hover:text-primary transition duration-200">Bridal Wear</a>
+                <a href="#" class="hover:text-primary transition duration-200">Heritage</a>
+            </nav>
+
+            <!-- Actions (Cart & User) -->
+            <div class="flex items-center space-x-4">
+                <button id="cart-button" class="relative p-2 rounded-full hover:bg-gray-800 transition duration-200">
+                    <!-- Cart Icon (Lucide shopping-bag equivalent) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-white">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-primary rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Hero Section -->
+        <section class="mb-12 p-8 bg-secondary rounded-xl shadow-xl border border-gray-800">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-3">
+                Celebrate Heritage. Modern Designs.
+            </h1>
+            <p class="text-lg text-gray-400 max-w-2xl">
+                Explore our curated collection of Sarees, Kurtis, and Lehengas, combining traditional craftsmanship with contemporary flair.
+            </p>
+        </section>
+
+        <!-- Product Filter/Sort -->
+        <section class="flex flex-col sm:flex-row justify-between items-center mb-8">
+            <h2 class="text-2xl font-semibold text-white mb-4 sm:mb-0">All Products</h2>
+            <div class="flex items-center space-x-3">
+                <label for="sort-by" class="text-sm font-medium text-gray-400">Sort By:</label>
+                <select id="sort-by" onchange="sortAndRenderProducts(event.target.value)" class="bg-secondary border border-gray-700 text-sm rounded-lg p-2.5 focus:ring-primary focus:border-primary">
+                    <option value="default">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="name-asc">Name: A-Z</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Product Grid Container -->
+        <section id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Products will be injected here by JavaScript -->
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary mt-16 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+                <div>
+                    <h3 class="font-semibold text-white mb-3">Shop Categories</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary">Sarees</a></li>
+                        <li><a href="#" class="hover:text-primary">Kurtis & Suits</a></li>
+                        <li><a href="#" class="hover:text-primary">Lehengas</a></li>
+                        <li><a href="#" class="hover:text-primary">Accessories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-white mb-3">Rani Collection</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary">Our Story</a></li>
+                        <li><a href="#" class="hover:text-primary">Craftsmanship</a></li>
+                        <li><a href="#" class="hover:text-primary">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-white mb-3">Customer Care</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-primary">Shipping & Exchange</a></li>
+                        <li><a href="#" class="hover:text-primary">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <h3 class="font-semibold text-white mb-3">Join the Family</h3>
+                    <p class="text-gray-400">
+                        Sign up for exclusive previews and offers on our latest ethnic wear.
+                    </p>
+                </div>
+            </div>
+            <div class="mt-8 pt-4 border-t border-gray-800 text-center text-xs text-gray-500">
+                &copy; 2024 Rani Collection. Designed with Heritage in mind.
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        let cartItemCount = 0;
+
+        /**
+         * Renders the product cards onto the page based on the provided list of products.
+         * @param {Array<Object>} productsList - The list of products to render.
+         */
+        function renderProducts(productsList) {
+            const grid = document.getElementById('product-grid');
+            if (!grid) return; // Exit if the grid element is not found
+
+            grid.innerHTML = ''; // Clear existing products
+
+            productsList.forEach(product => {
+                const productCard = `
+                    <div id="product-${product.id}" class="product-card bg-secondary p-4 rounded-xl shadow-lg flex flex-col justify-between border border-gray-800">
+                        <!-- Product Image Placeholder -->
+                        <div class="relative overflow-hidden rounded-lg mb-4 aspect-square bg-gray-800">
+                            <img src="${product.image}"
+                                 alt="${product.name}"
+                                 class="w-full h-full object-cover"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/161b22/ffc107?text=Indian+Wear';"
+                            >
+                            <span class="absolute top-2 right-2 px-3 py-1 bg-primary text-secondary text-xs font-bold uppercase rounded-full">${product.category}</span>
+                        </div>
+
+                        <!-- Product Info -->
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-semibold text-white mb-1 leading-tight">${product.name}</h3>
+                            <p class="text-gray-400 text-sm mb-3">${product.description}</p>
+                        </div>
+
+                        <!-- Price & Action -->
+                        <div class="flex items-center justify-between mt-4">
+                            <p class="text-2xl font-bold text-primary">₹${(product.price * 83.00).toFixed(0)}</p> <!-- Converting approximate USD price to INR -->
+                            <button
+                                onclick="addToCart(${product.id})"
+                                class="btn-primary bg-primary text-secondary text-sm font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-secondary"
+                            >
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', productCard);
+            });
+        }
+
+        /**
+         * Simple function to handle the Add to Cart action and update the counter.
+         * @param {number} productId - The ID of the product added.
+         */
+        function addToCart(productId) {
+            cartItemCount++;
+            const cartCountElement = document.getElementById('cart-count');
+            cartCountElement.textContent = cartItemCount.toString();
+            
+            // Optional: Provide visual feedback (e.g., a temporary change on the cart icon)
+            const cartButton = document.getElementById('cart-button');
+            // Adding a utility animation class (not defined, but represents the intent)
+            // cartButton.classList.add('animate-ping-once'); 
+            // setTimeout(() => {
+            //     cartButton.classList.remove('animate-ping-once');
+            // }, 500); 
+
+            console.log(`Product ${productId} added to cart. Total items: ${cartItemCount}`);
+            // In a real app, this would update a cart object in state/database
+        }
+
+        /**
+         * Sorts the product data and re-renders the grid.
+         * @param {string} sortBy - The sorting criterion ('price-asc', 'price-desc', 'name-asc', 'default').
+         */
+        function sortAndRenderProducts(sortBy) {
+            let sortedProducts = [...PRODUCTS_DATA]; // Create a copy to sort
+
+            switch (sortBy) {
+                case 'price-asc':
+                    // Sort by price (lowest to highest)
+                    sortedProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    // Sort by price (highest to lowest)
+                    sortedProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name-asc':
+                    // Sort by name (A-Z)
+                    sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'default':
+                default:
+                    // Keep the original order
+                    break;
+            }
+
+            renderProducts(sortedProducts);
+        }
+
+        // Initialize the page once the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts(PRODUCTS_DATA);
+        });
+    </script>
+</body>
+</html>

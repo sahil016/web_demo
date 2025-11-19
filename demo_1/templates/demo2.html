@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Heritage Threads | Women's Ethnic Wear</title>
+    <!-- Google Fonts Import for professional look: Playfair Display (Headers) & Poppins (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* --- CSS STYLES FOR PREMIUM ETHNIC WEAR LOOK --- */
+        :root {
+            --primary-color: #6A052E; /* Deep Maroon/Plum - Rich and elegant */
+            --secondary-color: #F8B400; /* Rich Gold/Saffron - for accents */
+            --text-color: #333333;
+            --light-gray: #dddddd;
+            --font-family-header: 'Playfair Display', serif;
+            --font-family-body: 'Poppins', sans-serif;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-family-body);
+            color: var(--text-color);
+            background-color: #fff;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+        ul {
+            list-style: none;
+        }
+        /* Header */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-family: var(--font-family-header);
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .main-nav ul {
+            display: flex;
+            gap: 30px;
+        }
+        .main-nav a {
+            font-weight: 600;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+        }
+        .main-nav a:hover {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+        .nav-icons i {
+            font-size: 1.2em;
+            margin-left: 20px;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+        .nav-icons {
+            position: relative;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section (Visually Impactful) */
+        .hero-section {
+            /* Using a placeholder that suggests rich fabric and elegance */
+            background: url('https://placehold.co/1600x600/6A052E/F8B400?text=ELEGANCE+WOVEN+IN+TRADITION') center/cover no-repeat;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+        }
+        .hero-content {
+            z-index: 10;
+        }
+        .hero-content h1 {
+            font-family: var(--font-family-header);
+            font-size: clamp(2em, 5vw, 3.8em);
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: clamp(1em, 2vw, 1.4em);
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 12px 30px;
+            margin-top: 25px;
+            border-radius: 5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .cta-button:hover {
+            background-color: #e0a300;
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Products & Grid */
+        .products-section {
+            padding: 60px 5%;
+            text-align: center;
+        }
+        .products-section h2 {
+            font-family: var(--font-family-header);
+            font-size: clamp(1.8em, 4vw, 2.5em);
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: #fff;
+            padding: 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            transition: box-shadow 0.3s, transform 0.3s;
+            overflow: hidden;
+            text-align: left;
+            position: relative;
+        }
+        .product-card:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            transform: translateY(-8px);
+        }
+        .product-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .product-card h3 {
+            font-family: var(--font-family-header);
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+        .product-card .price {
+            font-size: 1.2em;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .add-to-cart {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .add-to-cart:hover {
+            background-color: #8c0a42;
+        }
+
+        /* CTA Banner */
+        .banner-cta {
+            background-color: var(--primary-color);
+            padding: 50px 5%;
+            text-align: center;
+            color: white;
+            border-radius: 10px;
+            max-width: 90%;
+            margin: 50px auto;
+        }
+        .banner-cta h3 {
+            font-family: var(--font-family-header);
+            font-size: clamp(1.5em, 3vw, 2em);
+            margin-bottom: 10px;
+        }
+        .secondary-cta {
+            background-color: white;
+            color: var(--primary-color);
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .secondary-cta:hover {
+            background-color: var(--light-gray);
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 40px 5% 20px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #555;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-links h4 {
+            font-family: var(--font-family-header);
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        .footer-links a {
+            color: #ccc;
+            font-size: 0.9em;
+        }
+        .newsletter input {
+            padding: 8px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            width: 65%;
+            outline: none;
+        }
+        .newsletter button {
+            padding: 8px 12px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 0.8em;
+            color: #aaa;
+        }
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 2.2em;
+            }
+            .product-card img {
+                height: 250px;
+            }
+            .footer-links {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <div class="logo">The Heritage Threads</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#featured">Sarees</a></li>
+                <li><a href="#featured">Kurtis</a></li>
+                <li><a href="#featured">Lehengas</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-user"></i>
+            <i class="fas fa-shopping-bag" id="cart-icon"></i>
+            <!-- Initial count is set to 3 for better presentation -->
+            <span class="cart-count" id="cart-count">3</span>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-content">
+            <h1>Elegance Woven in Tradition</h1>
+            <p>Explore our exquisite collection of Sarees, Kurtis, and Lehenga Cholis.</p>
+            <a href="#featured" class="cta-button">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="products-section" id="featured">
+        <h2>✨ Featured Collection</h2>
+        <div class="product-grid" id="product-list">
+            
+            <div class="product-card" data-id="1">
+                <!-- Visually distinct placeholder for Banarasi Saree -->
+                <img src="https://placehold.co/400x450/8C3333/FFFFFF?text=Banarasi+Silk+Saree" onerror="this.onerror=null; this.src='https://placehold.co/400x450/8C3333/FFFFFF?text=Product+Image';" alt="Banarasi Silk Saree">
+                <h3>Banarasi Silk Saree</h3>
+                <p class="price">₹ 7,850</p>
+                <button class="add-to-cart" data-product-id="1">Add to Cart</button>
+            </div>
+            
+            <div class="product-card" data-id="2">
+                <!-- Visually distinct placeholder for Anarkali Kurti -->
+                <img src="https://placehold.co/400x450/5C7C3A/FFFFFF?text=Embroidered+Anarkali+Kurti" onerror="this.onerror=null; this.src='https://placehold.co/400x450/5C7C3A/FFFFFF?text=Product+Image';" alt="Embroidered Anarkali Kurti">
+                <h3>Embroidered Anarkali Kurti</h3>
+                <p class="price">₹ 3,299</p>
+                <button class="add-to-cart" data-product-id="2">Add to Cart</button>
+            </div>
+            
+            <div class="product-card" data-id="3">
+                <!-- Visually distinct placeholder for Heavy Lehenga -->
+                <img src="https://placehold.co/400x450/4C4C7D/FFFFFF?text=Heavy+Lehenga+Set" onerror="this.onerror=null; this.src='https://placehold.co/400x450/4C4C7D/FFFFFF?text=Product+Image';" alt="Mirror Work Lehenga Set">
+                <h3>Heavy Mirror Work Lehenga</h3>
+                <p class="price">₹ 18,999</p>
+                <button class="add-to-cart" data-product-id="3">Add to Cart</button>
+            </div>
+            
+            <div class="product-card" data-id="4">
+                <!-- Visually distinct placeholder for Chikankari Kurta -->
+                <img src="https://placehold.co/400x450/9D4A70/FFFFFF?text=Chikankari+Cotton+Kurta" onerror="this.onerror=null; this.src='https://placehold.co/400x450/9D4A70/FFFFFF?text=Product+Image';" alt="Chikankari Cotton Kurta">
+                <h3>Premium Chikankari Kurta</h3>
+                <p class="price">₹ 2,499</p>
+                <button class="add-to-cart" data-product-id="4">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="banner-cta">
+        <div class="banner-content">
+            <h3>New Arrivals: Festive Kurtis!</h3>
+            <p>Up to 30% off for a limited time.</p>
+            <a href="#featured" class="secondary-cta">View Collection</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-links">
+            <div>
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#featured">Sarees</a></li>
+                    <li><a href="#featured">Kurtis</a></li>
+                    <li><a href="#featured">Lehengas</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="newsletter">
+                <h4>Stay Updated</h4>
+                <input type="email" placeholder="Enter your email">
+                <button>Subscribe</button>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 The Heritage Threads. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT LOGIC (Client-Side Presentation) ---
+
+        const cartCountSpan = document.getElementById('cart-count');
+        const productGrid = document.getElementById('product-list');
+
+        // Initial count for visual appeal
+        let currentCartCount = 3; 
+
+        /**
+         * Updates the cart count visually with a subtle animation.
+         * @param {number} newCount - The new total number of items in the cart.
+         */
+        function updateCartCount(newCount) {
+            cartCountSpan.textContent = newCount;
+            // Animation for visual feedback
+            cartCountSpan.style.transform = 'scale(1.3)';
+            setTimeout(() => {
+                cartCountSpan.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        /**
+         * Handles the Add to Cart simulation.
+         */
+        function handleAddToCart(event) {
+            event.preventDefault();
+
+            const productName = event.target.closest('.product-card').querySelector('h3').textContent;
+
+            // Increment count for display
+            currentCartCount++;
+            updateCartCount(currentCartCount);
+            
+            // Temporary feedback for the presentation
+            console.log(`Successfully added ${productName} to the simulated cart.`);
+            
+            // Using a temporary modal for feedback instead of alert(), but for simplicity in a single HTML file, 
+            // a console log and the count change are often sufficient for a presentation.
+            // Using alert() here as a simple visual cue since modal creation adds complexity.
+            alert(`Added "${productName}" to Cart! Total items: ${currentCartCount}`);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial cart count for visual presentation
+            updateCartCount(currentCartCount);
+            
+            // Attach event listeners to all 'Add to Cart' buttons
+            productGrid.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', handleAddToCart);
+            });
+
+            // Sticky Header effect for professionalism
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('.main-header');
+                if (window.scrollY > 50) {
+                    header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                    header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.backgroundColor = 'white';
+                    header.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.05)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
